@@ -1,5 +1,5 @@
 body {
-    font-family: Tahoma, Arial;
+    font-family: Tahoma, sans-serif;
 
 }
 
@@ -18,7 +18,7 @@ p {
 }
 
 .page {
-    padding: 0px;
+    padding: 0;
     background: #f3f3f3;
 
 }
@@ -34,12 +34,11 @@ p {
 
 #section_text_2 .alpha img {
     margin-top: 34px;
-    width: 134px;
+    width: 165px;
 }
 
 #section_text_2 .omega {
     float: right;
-    width: 50%;
     margin-top: 34px;
 }
 
@@ -64,7 +63,6 @@ p {
 
 #section_header_1 ul {
     display: flex;
-    gap: 50px;
 }
 
 #section_header_1 ul li {
@@ -73,16 +71,173 @@ p {
 
 #section_header_1 a {
     text-decoration: none;
-    color: #7f7fa2;
+    color: #7f7f7f;
+    font-weight: 400;
 }
 
-#section_header_1 .navbar-left ul{
+#section_header_1 #navbar-collapse-02 ul {
     float: left;
     width: 50%;
+    font-size: 25px;
+    padding-left: 0;
+    margin-bottom: 40px;
+    margin-top: 40px;
+    gap: 50px;
 }
 
-#section_header_1 .right_socials ul{
+
+#section_header_1 .right_socials ul {
     float: right;
-    width: 50%;
-    margin-top: 34px;
+    flex: 1;
+    font-size: 25px;
+    margin-bottom: 40px;
+    margin-top: 40px;
+    gap: 30px;
 }
+
+#section_slider {
+    background: #eeeeee;
+    padding: 100px 0;
+}
+
+.carousel {
+    overflow: visible; /* cho phép indicators tràn ra */
+    position: relative;
+    border-radius: 10px;
+}
+
+/* === Ảnh === */
+.carousel-inner .item {
+    display: none;
+}
+
+.carousel-inner .item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35%; /* độ cao vùng mờ */
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), transparent);
+    pointer-events: none; /* không cản nút bấm */
+    z-index: 2;
+}
+
+.carousel-inner .item.active {
+    display: block;
+}
+
+.carousel-inner > .item > img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    box-shadow: inset 0 -80px 80px rgba(0, 0, 0, 0.5); !important;
+}
+
+/* === Chữ overlay góc trái bên dưới === */
+.carousel-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    z-index: 3; /* cao hơn lớp mờ */
+    color: white;
+    background: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+
+.carousel-caption h3 {
+    font-size: 33px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.carousel-caption p {
+    font-size: 20px;
+    margin: 0;
+}
+
+/* === Dấu tròn (indicator) ở góc trên trái === */
+.carousel-indicators {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 20;
+}
+
+.carousel-indicators li {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #1b232b;
+    cursor: pointer;
+}
+
+
+.carousel-indicators .active {
+    background-color: #fff; /* sáng lên */
+}
+.carousel-control {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    width: 50px;  /* đường kính vòng */
+    height: 50px;
+    border: 4px solid #989083;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease, border 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-control:hover {
+    background: rgba(0,0,0,0.7);
+    border-color: #909883;
+}
+
+.carousel-control.left {
+    left: 25px;
+}
+
+.carousel-control.right {
+    right: 25px;
+}
+
+/* === Mũi tên nhỏ gọn === */
+.carousel-control::before {
+    content: "";
+    display: block;
+    width: 15px;   /* mũi tên nhỏ hơn */
+    height: 15px;
+    border-top: 4px solid #989083;
+    border-right: 4px solid #989083;
+}
+
+.carousel-control.left::before {
+    transform: rotate(-135deg);
+    margin-left: 5px;
+}
+
+.carousel-control.right::before {
+    transform: rotate(45deg);
+    margin-right: 5px;
+}
+
+
+
+
+
+
