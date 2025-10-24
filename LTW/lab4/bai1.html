@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .buttons button{
+            width: 50px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+<div class="buttons">
+    <button style="background-color: red" onclick="changeBGCL('red')"></button>
+    <button style="background-color: orange" onclick="changeBGCL('orange')"></button>
+    <button style="background-color: yellow" onclick="changeBGCL('yellow')"></button>
+    <button style="background-color: green" onclick="changeBGCL('green')"></button>
+    <button style="background-color: blue" onclick="changeBGCL('blue')"></button>
+    <button style="background-color: indigo" onclick="changeBGCL('indigo')"></button>
+    <button style="background-color: violet" onclick="changeBGCL('violet')"></button>
+</div>
+<script>
+    <!-- ni -->
+    function changeBGCL(color)
+    {
+        document.body.style.backgroundColor = color;
+    }
+</script>
+</body>
+</html>
